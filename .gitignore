@@ -1,0 +1,17 @@
+.env
+*.key
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv*/
+data/
+results*/
+queues/
+ckpt/
+configs/taus_mine/
+*.log
+*.tmp
+configs/taus_mine.yaml

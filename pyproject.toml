@@ -1,0 +1,29 @@
+[project]
+name = "taco"
+version = "0.2.0"
+description = "TACO: topic-aware context management for long-running LLM agents"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = ["anthropic>=0.40", "numpy", "pyyaml", "jinja2", "tokenizers>=0.20", "sentence-transformers"]
+
+[project.optional-dependencies]
+router = ["torch", "transformers>=4.56"]
+plot = ["matplotlib"]
+dev = ["pytest>=8"]
+# LongLLMLingua pins old transformers: install it in a separate environment
+longllmlingua = ["llmlingua==0.2.2", "torch", "transformers==4.38.2", "accelerate", "numpy<2"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+taco = ["prompts/*/*.jinja", "prompts/*/*.md", "prompts/*/LICENSE"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

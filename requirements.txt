@@ -1,0 +1,11 @@
+# core: benchmark generation, agent, judge, all CPU-side policies, summaries
+anthropic>=0.40
+numpy
+pyyaml
+jinja2
+tokenizers>=0.20
+sentence-transformers   # retrieval policy (bge-base-en-v1.5, CPU)
+matplotlib              # optional, ablation plot
+# GPU hosts only:
+#   router server:             torch  transformers>=4.56                     (pip install -e ".[router]")
+#   LongLLMLingua server:      llmlingua==0.2.2 torch transformers==4.38.2 accelerate "numpy<2"   (separate env)
